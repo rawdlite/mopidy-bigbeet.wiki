@@ -1,3 +1,44 @@
+# beet in a container
+
 You can use beets inside the container like so:
 
-`docker exec mopidy beet ls Aphex Twin`
+     `docker exec mopidy beet ls Aphex Twin`
+
+If you want to use beets on the host system, make sure you use the same version, same config, same plugins and have the path mapped identically. This is not recommended though. Better use the docker beets.
+You could set an alias:
+
+     `alias dbeet="docker exec mopidy beet"`
+
+to keep the bigbeet database in sync to the beets library, you need to point beets to my plugin.
+
+     `pluginpath: [~/.local/share/mopidy/bigbeet/beetsplug/]
+      plugins: web lyrics edit duplicates bigbeet copyartifacts lastgenre missing fuzzy ftintitle info`
+
+if you already have a beets library, you can scan it with
+
+`docker exec mopidy mopidy bigbeet scan`
+
+## Listing your music
+
+You can define the output of a beet search with -f option.
+This allows to add songs (or albums) to the playlist directly from the commendline like so.
+
+     `dbeet ls artist:Aphex Twin -f 'file://$path' | mpc -h 192.168.2.4 -p 6600 add`
+
+Note beet would find 'Dead Can Dance' when queriing for 'artist:CAN'.
+See more about [beets queries](http://beets.readthedocs.io/en/latest/reference/query.html)
+
+## Importing music
+
+When beet is in doubt it asks for confirmation. This interactive behaviour does not work with our alias from above.You could enter the container like
+     
+
+     `docker exec -it mopidy /bin/bash -c 'beet import /data/music/Volumes/RAWs/music/CAN'`
+
+after beets has done its job, it will call the bigbeet plugin to update mopidy bigbeet db.
+You should see something along the lines of:
+
+     `Album changed with id: 4930 with Krautrock
+      Item changed with id: 37408 at /data/music/music_data/beets/C/Can/1974_Soon_Over_Babaluma/01-01_-_Can_-_Soon_Over_Babaluma_-_Dizzy_Dizzy.m4a``
+
+beet import /data/music/Volumes/RAWs/music/CAN
