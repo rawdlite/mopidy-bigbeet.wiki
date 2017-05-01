@@ -10,7 +10,9 @@ Genres can be hierarchically structured like so:
 - - - All Artists
 - - - breakcore
 - - trip hop
+
 The 'All Artists' directory shows a a flat list of all artists of the top genre.
+
 ## 2 dynamic grouping
 Even with a hierarchical genre structure you might end up with too many entries in a folder to conveniently browse it. When organising and tagging your collection with beets (http://beets.io) there is a tag 'grouping', that can be used to cluster your collection to your liking.
 Now whenever and only if more than 30 entries are found below a directory the entries are clustered by groups.
@@ -18,7 +20,9 @@ Now whenever and only if more than 30 entries are found below a directory the en
 - - : Audiophile
 - - : Chillout
 - - All Artists
+
 You can group by what ever works best for you.
+
 ## 3 alternate browse structure
 The most common browse structure genre:artists:albums:tracks does not work well for some types of audio files.
 Radio plays,compilations, singletons are better with a different browse structure.
