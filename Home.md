@@ -39,3 +39,11 @@ etc.
 If this got you interested, you can use my docker image to give it a try.
 
 [docker-mopidy](https://github.com/rawdlite/docker-mopidy/wiki)
+
+# Using beets and mopidy
+
+### Play Songs from the commandline
+
+You can add the result of a beets query to mopidy tracklist like so:
+ 
+    beet ls -f 'file://$path' artist:Brian Eno album:Before And After Science | mpc add
