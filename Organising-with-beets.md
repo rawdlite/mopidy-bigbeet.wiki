@@ -43,6 +43,7 @@ You should see something along the lines of:
 
 beet import /data/music/Volumes/RAWs/music/CAN
 When you change beets configuration options (like paths, rewrite, replace) files can moved around without retagging by using
+
    `beet import -A /path`
 
 ## Working with Genres
@@ -50,3 +51,5 @@ When you change beets configuration options (like paths, rewrite, replace) files
 Genres are pulled by the [lastgenre plugin](http://beets.readthedocs.io/en/v1.3.17/plugins/lastgenre.html).
 This **always** updates the genre when auto is set in the configuration which is the default.
 This also applies when disabling beets autotagger with the -A option.
+Use the command beet lastgenre [QUERY] to fetch genres for albums matching a certain query.
+The whitelist 'genre.txt' defines which genres are valid. Say the 'shibuya-kei' genre is too specific for you, delete it in genre.txt and the parent in genre-tree.yaml is used instead which is j-pop.
