@@ -42,3 +42,11 @@ You should see something along the lines of:
       Item changed with id: 37408 at /data/music/music_data/beets/C/Can/1974_Soon_Over_Babaluma/01-01_-_Can_-_Soon_Over_Babaluma_-_Dizzy_Dizzy.m4a``
 
 beet import /data/music/Volumes/RAWs/music/CAN
+When you change beets configuration options (like paths, rewrite, replace) files can moved around without retagging by using
+   `beet import -A /path`
+
+## Working with Genres
+
+Genres are pulled by the [lastgenre plugin](http://beets.readthedocs.io/en/v1.3.17/plugins/lastgenre.html).
+This **always** updates the genre when auto is set in the configuration which is the default.
+This also applies when disabling beets autotagger with the -A option.
