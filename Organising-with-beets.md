@@ -53,3 +53,8 @@ This **always** updates the genre when auto is set in the configuration which is
 This also applies when disabling beets autotagger with the -A option.
 Use the command beet lastgenre [QUERY] to fetch genres for albums matching a certain query.
 The whitelist 'genre.txt' defines which genres are valid. Say the 'shibuya-kei' genre is too specific for you, delete it in genre.txt and the parent in genre-tree.yaml is used instead which is j-pop.
+
+To manually change the genre you need to provide the album option -a otherwise the genre of the tracks is changed.
+This will not be reflected in the browse hierarchy of bigbeet.
+
+  'beet modify -a genre:Aphex Twin  genre=IDM'
